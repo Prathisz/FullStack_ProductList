@@ -1,0 +1,29 @@
+<h2>Product Inventory</h2>
+
+<input placeholder="Code" [(ngModel)]="product.productCode">
+<input placeholder="Name" [(ngModel)]="product.productName">
+<input placeholder="Category" [(ngModel)]="product.category">
+<input placeholder="Price" type="number" [(ngModel)]="product.price">
+
+<br><br>
+
+<button (click)="saveProduct()" *ngIf="!product._id">Add Product</button>
+<button (click)="updateProduct()" *ngIf="product._id">Update Product</button>
+
+<hr>
+
+<table border="1">
+  <tr>
+    <th>Code</th><th>Name</th><th>Category</th><th>Price</th><th>Actions</th>
+  </tr>
+  <tr *ngFor="let p of products">
+    <td>{{p.productCode}}</td>
+    <td>{{p.productName}}</td>
+    <td>{{p.category}}</td>
+    <td>{{p.price}}</td>
+    <td>
+      <button (click)="editProduct(p)">Edit</button>
+      <button (click)="deleteProduct(p._id)">Delete</button>
+    </td>
+  </tr>
+</table>
